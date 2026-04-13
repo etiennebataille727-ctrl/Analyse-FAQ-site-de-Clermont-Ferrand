@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Stratégique : FAQ Clermont-Ferrand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rouge-clermont: #C41C3E;
+            --rouge-glow: rgba(196, 28, 62, 0.15);
+            --bleu-glow: rgba(59, 130, 246, 0.15);
+            --texte-sombre: #0f172a;
+            --texte-clair: #64748b;
+            --blanc-pur: #ffffff;
+            --blanc-verre: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--texte-sombre);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding: 4rem 2rem;
+        }
+
+        /* DÉCORS D'ARRIÈRE-PLAN (LES SPHÈRES LUMINEUSES) */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 20s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 500px; height: 500px;
+            background: var(--rouge-glow);
+            top: -100px; left: -100px;
+        }
+        .orb-2 {
+            width: 600px; height: 600px;
+            background: var(--bleu-glow);
+            bottom: -200px; right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TITRES */
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+        
+        /* HEADER SURPRENANT */
+        .header-hero {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeUp 1s ease forwards;
+        }
+        .header-hero h1 {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--texte-sombre) 0%, var(--rouge-clermont) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-hero p {
+            font-size: 1.25rem;
+            color: var(--texte-clair);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* EFFET GLASSMORPHISM SUR TOUTES LES CARTES */
+        .carte-verre {
+            background: var(--blanc-verre);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255,255,255,1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .carte-verre:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(196, 28, 62, 0.08);
+        }
+
+        /* SECTION : POURQUOI C'EST UNE BONNE IDÉE */
+        .grille-raisons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+        
+        .raison-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--texte-sombre);
+        }
+
+        /* SECTION : LES 5 PAGES (DESIGN APP MOBILE) */
+        .section-pages {
+            margin-bottom: 5rem;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .section-pages > h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .pages-hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .widget-page {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .widget-page::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%;
+            background: var(--rouge-clermont);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .num-bulle {
+            background: var(--texte-sombre);
+            color: white;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .widget-page strong {
+            display: flex; align-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--texte-sombre);
+        }
+
+        .question-bulle {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--texte-clair);
+            margin-bottom: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        .question-bulle::after {
+            content: '+'; position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            font-size: 1.2rem; color: #cbd5e1;
+        }
+
+        /* CONSEILS PRATIQUES (DUEL DO / DON'T) */
+        .grille-conseils {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+        @media (max-width: 800px) { .grille-conseils { grid-template-columns: 1fr; } }
+
+        .carte-faire { border-top: 4px solid #10B981; }
+        .carte-pas-faire { border-top: 4px solid #EF4444; }
+
+        .grille-conseils h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .grille-conseils ul { list-style: none; }
+        .grille-conseils li {
+            padding: 1rem 1rem 1rem 3rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            position: relative;
+            font-weight: 500;
+        }
+        .carte-faire li::before { content: '✓'; position: absolute; left: 1rem; color: #10B981; font-weight: 900; }
+        .carte-pas-faire li::before { content: '×'; position: absolute; left: 1rem; color: #EF4444; font-weight: 900; font-size: 1.2rem; top: 12px;}
+
+        /* METHODOLOGIE (TIMELINE MODERNE) */
+        .methodo {
+            background: var(--texte-sombre);
+            color: white;
+            border-radius: 30px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.6s;
+        }
+        .methodo h2 { font-size: 2.5rem; margin-bottom: 3rem; color: white; }
+        
+        .etape-container { display: flex; flex-direction: column; gap: 2rem; }
+        .etape-ligne {
+            display: flex; gap: 2rem; align-items: center;
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .chiffre-geant { font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 900; color: var(--rouge-clermont); line-height: 1; }
+        .etape-texte { font-size: 1.1rem; color: #cbd5e1; }
+        .etape-texte strong { color: white; }
+
+        .benchmark-encart {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Retards d'animation pour l'effet en cascade */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="conteneur">
+        
+        <header class="header-hero">
+            <h1>Analyse : Une FAQ pour le site de Clermont</h1>
+            <p>Une idée simple et puissante pour faciliter la vie des habitants et faire gagner du temps aux agents de la Ville.</p>
+        </header>
+
+        <div class="grille-raisons">
+            <div class="carte-verre raison-item delay-1">
+                <h3>Moins d'appels à la mairie</h3>
+                <p>Répondre directement aux questions simples sur le site évite des appels inutiles à l'accueil. Les agents gagnent un temps précieux pour se concentrer sur les dossiers plus complexes.</p>
+            </div>
+            <div class="carte-verre raison-item delay-2">
+                <h3>Mieux vu sur Google</h3>
+                <p>Google favorise énormément le format "Questions/Réponses". En intégrant techniquement ces FAQ, le site de Clermont-Ferrand remontera beaucoup plus haut dans les résultats de recherche.</p>
+            </div>
+            <div class="carte-verre raison-item delay-3">
+                <h3>Conçu pour le mobile</h3>
+                <p>Sur un téléphone, lire de longs blocs de texte est épuisant. Les menus dépliables (accordéons) masquent la complexité et offrent une navigation intuitive, parfaitement adaptée aux petits écrans.</p>
+            </div>
+        </div>
+
+        <section class="section-pages">
+            <h2>Les 5 pages principales à équiper</h2>
+            <div class="pages-hub-grid">
+                
+                <div class="widget-page delay-1">
+                    <strong><span class="num-bulle">1</span> Enfance & Écoles</strong>
+                    <div class="question-bulle">Comment payer la cantine ?</div>
+                    <div class="question-bulle">Où trouver le menu des écoles ?</div>
+                </div>
+
+                <div class="widget-page delay-2">
+                    <strong><span class="num-bulle">2</span> Papiers & Démarches</strong>
+                    <div class="question-bulle">Quel document pour un passeport ?</div>
+                    <div class="question-bulle">Est-il possible de venir sans rdv ?</div>
+                </div>
+
+                <div class="widget-page delay-3">
+                    <strong><span class="num-bulle">3</span> Urbanisme & Travaux</strong>
+                    <div class="question-bulle">Faut-il un permis pour une clôture ?</div>
+                    <div class="question-bulle">Où consulter le Plan Local d'Urbanisme ?</div>
+                </div>
+
+                <div class="widget-page delay-4">
+                    <strong><span class="num-bulle">4</span> Solidarité & Santé</strong>
+                    <div class="question-bulle">Comment s'inscrire au registre canicule ?</div>
+                    <div class="question-bulle">Prendre rdv avec une assistante sociale ?</div>
+                </div>
+
+                <div class="widget-page delay-5">
+                    <strong><span class="num-bulle">5</span> Culture & Sport</strong>
+                    <div class="question-bulle">Horaires des piscines pendant l'été ?</div>
+                    <div class="question-bulle">Inscrire un enfant à l'école des sports ?</div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="grille-conseils">
+            <div class="carte-verre carte-faire delay-4">
+                <h3>Ce qu'il faut faire</h3>
+                <ul>
+                    <li>Formuler des réponses courtes (3 lignes maximum).</li>
+                    <li>Parler simplement, sans utiliser de jargon administratif.</li>
+                    <li>Ajouter systématiquement un lien "En savoir plus" à la fin de la réponse.</li>
+                </ul>
+            </div>
+            
+            <div class="carte-verre carte-pas-faire delay-5">
+                <h3>Ce qu'il ne faut pas faire</h3>
+                <ul>
+                    <li>Donner des informations qui périment vite (dates, tarifs, noms).</li>
+                    <li>Rédiger d'immenses blocs de texte interminables.</li>
+                    <li>Laisser la FAQ à l'abandon sans la mettre à jour l'année suivante.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="methodo">
+            <h2>Comment s'y prendre ?</h2>
+            
+            <div class="etape-container">
+                <div class="etape-ligne">
+                    <div class="chiffre-geant">1</div>
+                    <div class="etape-texte"><strong>Demander les questions les plus posées</strong> directement aux agents d'accueil qui sont sur le terrain.</div>
+                </div>
+                <div class="etape-ligne">
+                    <div class="chiffre-geant">2</div>
+                    <div class="etape-texte"><strong>Écrire des réponses claires</strong>, concises et orientées vers l'action.</div>
+                </div>
+                <div class="etape-ligne">
+                    <div class="chiffre-geant">3</div>
+                    <div class="etape-texte"><strong>Utiliser les outils déjà présents dans Drupal</strong> pour intégrer la FAQ sous forme de menu déroulant.</div>
+                </div>
+            </div>
+
+            <div class="benchmark-encart">
+                💡 <strong>Exemples inspirants :</strong> Des villes comme Lyon ou Bordeaux ont déjà adopté ce format avec succès sur leurs pages principales pour désengorger leurs services.
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
